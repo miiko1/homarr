@@ -2,11 +2,6 @@
 
 A production-ready [Docker Compose](https://docs.docker.com/compose/) stack for **[Homarr](https://homarr.dev/)** — a sleek, modern dashboard that puts all of your apps and services in one place. Homarr integrates with your existing services (Docker, Plex, Sonarr/Radarr, Pi-hole, torrent clients, and many more) and displays them on a fully customizable board.
 
-![Docker Compose](https://img.shields.io/badge/docker--compose-ready-2496ED?logo=docker&logoColor=white)
-![Image](https://img.shields.io/badge/image-ghcr.io%2Fhomarr--labs%2Fhomarr-blue)
-![Restart Policy](https://img.shields.io/badge/restart-unless--stopped-success)
-![Security](https://img.shields.io/badge/hardened-no--new--privileges-important)
-
 ---
 
 ## Stack Highlights
