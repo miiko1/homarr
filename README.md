@@ -7,7 +7,7 @@ download progress) into one start page for the whole stack. It runs
 `/app/package.json`) as a single hardened container with a read-only
 Docker socket for its container-integration widgets.
 
-- **Working URL:** `http://homarr.miikonet.net:7575` (verified 200).
+- **Working URL:** `https://home.miikonet.net` (Caddy vhost → `192.168.1.50:7575`, verified 200 with healthy `/api/health/live` through the proxy, 2026-12-28).
 - **Deployment:** Dockhand **git stack** `homarr` (environment `Prod`) on
   the Docker host; the stack dir is a checkout of this repo plus a
   host-local `homarr/appdata` bind.
@@ -30,8 +30,8 @@ Everything below was verified against the live stack on 2026-12-27.
      browser (LAN / tailnet)
            |
            v
-   http://192.168.1.50:7575          <- direct; NO Caddy vhost today
-   (http://homarr.miikonet.net:7575 resolves + works, verified 200)
+   Caddy vhost: home.miikonet.net -> http://192.168.1.50:7575 (TLS via 1.1.1.1 resolver)
+   (https://home.miikonet.net verified 200; direct origin http://192.168.1.50:7575 also works)
            |
            v
    homarr:7575  (single container, network "homarr")
@@ -40,12 +40,13 @@ Everything below was verified against the live stack on 2026-12-27.
      └── /var/run/docker.sock (ro)   <- container-discovery widgets
 ```
 
-- **URL reality (verified 2026-12-27):** Caddy has **no homarr vhost** —
-  `https://homarr.miikonet.net` fails (Caddy internal error 592) and
-  port-80 requests with `Host: homarr…` 308-redirect to that broken
-  https URL. The working access path is plain
-  **`http://homarr.miikonet.net:7575`** (200 verified) or the origin
-  directly. Wiring a Caddy vhost is a known TODO, not current reality.
+- **URL reality (verified 2026-12-28):** the Caddy vhost is
+  **`home.miikonet.net`** (`reverse_proxy 192.168.1.50:7575`, TLS via
+  `1.1.1.1` resolver) — `https://home.miikonet.net` serves the dashboard
+  (200, `/api/health/live` healthy through the proxy).
+  `homarr.miikonet.net` resolves and 308-redirects to https but serves an
+  empty 200 — no meaningful vhost behind it; use `home.miikonet.net` or the
+  origin directly (`http://192.168.1.50:7575`).
   The live Docker host is canonically `192.168.1.21`; this repo uses the
   house scrub address `192.168.1.50` everywhere.
 - **Ports:** `7575:7575` only.
@@ -160,7 +161,7 @@ First boot creates the admin account via the setup wizard at the web URL.
 
 ### Web UI
 
-Browse to `http://homarr.miikonet.net:7575`, run the setup wizard, then
+Browse to `https://home.miikonet.net`, run the setup wizard, then
 add integrations (Docker, the media stack, uptime services) and arrange
 the dashboard. The Docker integration discovers containers through the
 read-only socket — verified live: the health endpoint reports both

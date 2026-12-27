@@ -13,7 +13,7 @@ Day-2 procedures for the live homarr stack. Names verified on
 | State | bind `./homarr/appdata` in the stack dir → `/appdata` (8.1 MB) |
 | Stack dir | `/var/lib/docker/volumes/miko_dockhand_data/_data/stacks/Prod/homarr/` |
 | Docker host | `192.168.1.21` (scrub address in docs: `192.168.1.50`) |
-| Working URL | `http://homarr.miikonet.net:7575` |
+| Working URL | `https://home.miikonet.net` (Caddy → `192.168.1.50:7575`) |
 
 ## Backup
 

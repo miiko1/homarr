@@ -3,20 +3,21 @@
 Symptom-first for the live homarr stack. Probes were run against
 production on 2026-12-27.
 
-## https://homarr.miikonet.net fails / port 80 bounces to a dead URL
+## https://homarr.miikonet.net serves an empty page
 
-**Symptom:** `https://homarr.miikonet.net` → browser/Caddy error (Caddy
-internal 592), or `http://homarr.miikonet.net` 308-redirects to the broken
-https URL. Same for `home.miikonet.net`.
+**Symptom:** `https://homarr.miikonet.net` returns an empty 200 (or a
+Caddy internal error on some paths); `http://homarr.miikonet.net`
+308-redirects to that https URL.
 
-**Cause (verified):** there is **no Caddy vhost for homarr**. The
-catch-all/https behavior for those hostnames lands somewhere broken.
-Homarr itself is fine.
+**Cause (verified 2026-12-28):** the real vhost is **home.miikonet.net**
+(`reverse_proxy 192.168.1.50:7575`, TLS via `1.1.1.1`). `homarr.miikonet.net`
+has DNS but no meaningful vhost behind it. Homarr itself is fine.
 
-**Use now:** `http://homarr.miikonet.net:7575` (verified 200) or the
-origin `http://192.168.1.50:7575`.
+**Use:** `https://home.miikonet.net` (verified 200, `/api/health/live`
+healthy through the proxy) or the origin `http://192.168.1.50:7575`.
 
-**Real fix:** add a vhost in the caddy stack:
+**If you want homarr.miikonet.net to work too,** add a vhost in the caddy
+stack:
 
 ```
 homarr.miikonet.net {
@@ -112,6 +113,6 @@ curl -sf -o /dev/null -w '%{http_code}\n' http://192.168.1.50:7575/api/health/li
 # 200 => homarr fine; the problem is DNS/Caddy/hostname config
 ```
 
-Remember the standing fact: **no Caddy vhost exists** — any https or
-port-80 weirdness for homarr hostnames is the proxy layer's absence, not
+Remember the standing fact: the Caddy vhost is **home.miikonet.net** —
+anything served (or not) on `homarr.miikonet.net` is the proxy layer, not
 Homarr.
