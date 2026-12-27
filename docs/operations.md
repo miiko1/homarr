@@ -91,12 +91,13 @@ The Docker healthcheck already polls that endpoint every 30s, so
 `docker ps` state is your alerting surface if something watches container
 health. Logs are rotated json-file 10 MB × 3.
 
-## The missing vhost (known TODO)
+## The homarr.miikonet.net hostname (known wart)
 
-There is **no Caddy vhost for homarr** (verified 2026-12-27): https on
-`homarr.miikonet.net` 592s, port-80 requests 308 into the dead https
-URL, and the old `home.miikonet.net` promise is equally dead. Working
-access is `http://homarr.miikonet.net:7575`. To fix properly: add a
-`homarr.miikonet.net` (or `home.`) vhost in the caddy stack reverse-
-proxying to `192.168.1.50:7575`, then update bookmarks — Homarr itself
-serves fine behind TLS.
+The real Caddy vhost is **home.miikonet.net** (`reverse_proxy
+192.168.1.50:7575`, TLS via `1.1.1.1`), verified 2026-12-28: https works,
+`/api/health/live` healthy through the proxy. `homarr.miikonet.net` has
+DNS but no meaningful vhost — it 308s to an empty https 200. Working
+access is `https://home.miikonet.net` or the origin
+`http://192.168.1.50:7575`. To make `homarr.` work too: add a
+`homarr.miikonet.net` vhost in the caddy stack reverse-proxying to
+`192.168.1.50:7575`.

@@ -49,15 +49,14 @@ secrets inside. Bind, not a named volume: `docker compose down -v` does
 - Compose network `homarr` (fixed name). Homarr talks to other stacks'
   widgets only via their published LAN ports — it is not attached to any
   other stack's network.
-- **No Caddy vhost exists for homarr.** Consequences, all verified:
-  - `https://homarr.miikonet.net` → Caddy internal error 592 (no matching
-    vhost/cert path).
-  - Port 80 with `Host: homarr.miikonet.net` → 308 to the broken https URL.
-  - `http://homarr.miikonet.net:7575` → **200**, the working URL.
+- **Caddy vhost is `home.miikonet.net`.** Consequences, all verified
+  2026-12-28:
+  - `https://home.miikonet.net` → **200**, the working URL
+    (`/api/health/live` healthy through the proxy).
   - `http://192.168.1.50:7575` → origin, same thing.
-  - `home.miikonet.net` (the old README's promised URL) resolves to the
-    host but port 80 308s to dead https — treat `:7575` as the real URL
-    until a vhost is added.
+  - `http://homarr.miikonet.net:7575` → 200, works but non-canonical.
+  - `https://homarr.miikonet.net` → empty 200; DNS exists, no meaningful
+    vhost behind it — use `home.` until one is added.
 
 ## Env → runtime flow
 

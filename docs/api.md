@@ -1,8 +1,8 @@
 # API reference
 
 Homarr 2.17.1 serves a REST API under `/api/` on the same origin as the
-UI (`http://homarr.miikonet.net:7575` in production — verified; there is
-no working https origin today, see
+UI (`https://home.miikonet.net` in production — verified 200 with healthy
+`/api/health/live` through the Caddy proxy; see
 [architecture.md](architecture.md)).
 
 ## Auth style
