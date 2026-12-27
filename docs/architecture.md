@@ -84,4 +84,4 @@ The `:?` makes a missing key a hard compose failure — deliberate.
 - Homarr 2.17.1; container Up (healthy), 3+ days.
 - `/api/health/live` → 200, `database` + `redis` healthy.
 - appdata bind 8.1 MB; compose md5-identical repo ↔ live stack dir.
-- Caddy vhost absence + the 308/592 behaviors documented above.
+- Caddy vhost `home.miikonet.net` → 200 with healthy API through the proxy; `homarr.miikonet.net` hostname wart documented above.
