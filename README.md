@@ -44,7 +44,7 @@ status, start/stop from the dashboard). It runs on a private `homarr` bridge net
 
 - `no-new-privileges:true`, `stop_grace_period: 30s`
 - capabilities: `CHOWN`, `FOWNER`, `SETGID`, `SETUID` (needed to chown `/appdata` at boot)
-- Healthcheck: `wget -qO- http://127.0.0.1:7575/api/health` (interval 30s, start 30s)
+- Healthcheck: `wget -qO- http://127.0.0.1:7575/api/health/live` (interval 30s, start 30s)
 - Log rotation: json-file 10m × 3
 - Network: private `homarr` bridge network
 
@@ -104,7 +104,7 @@ services:
       - SETGID
       - SETUID
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:7575/api/health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:7575/api/health/live"]
       interval: 30s
       timeout: 5s
       retries: 5
@@ -156,11 +156,12 @@ docker compose logs -f homarr
 
 ## Healthchecks & troubleshooting
 
-- **Healthcheck fix (2026-12-20)**: the committed probe uses `/api/health`, which 404s on current
-  Homarr builds — the live stack was fixed to `/api/health/live`. Use that path if you replicate
-  the stack. (Verified against the live instance: `/api/health` → 404, `/api/health/live` → 200.)
-- **Container marked unhealthy despite working UI**: that's the `/api/health` 404 above — update
-  the probe to `/api/health/live`.
+- **Healthcheck fix (2026-12-20)**: `/api/health` 404s on current
+  Homarr builds — the live stack was fixed to `/api/health/live`, and the
+  committed compose now uses that path too. (Verified against the live
+  instance: `/api/health` → 404, `/api/health/live` → 200.)
+- **Container marked unhealthy despite working UI**: that's the `/api/health`
+  404 above — make sure the probe is `/api/health/live`.
 - **Integration secrets gone after restore**: they're encrypted with `SECRET_ENCRYPTION_KEY`; if
   you restore `appdata` without the same key, stored secrets are unrecoverable. Keep the key with
   the backup.
