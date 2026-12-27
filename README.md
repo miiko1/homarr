@@ -68,8 +68,8 @@ Everything below was verified against the live stack on 2026-12-27.
 - Docker Engine + Compose v2; Dockhand for the production deploy.
 - The Docker socket (mounted read-only). Without it the dashboard still
   runs — Docker widgets just stay dead.
-- Optional: reverse proxy + DNS for access beyond the LAN (currently
-  absent — see URL reality above).
+- Optional: reverse proxy + DNS for access beyond the LAN (today that's
+  the `home.miikonet.net` Caddy vhost — see URL reality above).
 - `openssl` for the encryption key (`openssl rand -hex 32`).
 
 ## Setup from scratch

@@ -74,8 +74,8 @@ The `:?` makes a missing key a hard compose failure — deliberate.
 
 ## What touches this stack from outside
 
-- Nothing proxies it today (see above). LAN/tailnet clients hit `:7575`
-  directly.
+- Proxied by the Caddy vhost `home.miikonet.net` → `192.168.1.50:7575`
+  (see above). LAN/tailnet clients can also hit `:7575` directly.
 - The Docker socket is the only inward reach: container discovery across
   the whole daemon.
 
